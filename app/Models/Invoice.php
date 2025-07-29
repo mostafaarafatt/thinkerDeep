@@ -11,6 +11,11 @@ class Invoice extends Model
 
     protected $fillable = ['total_amount','due_date'];
 
-
+    protected function casts(): array
+    {
+        return [
+            'due_date' => 'immutable_datetime'
+        ];
+    }
 
 }
