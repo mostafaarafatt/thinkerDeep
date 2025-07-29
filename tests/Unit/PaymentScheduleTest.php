@@ -13,7 +13,7 @@ class PaymentScheduleTest extends TestCase
 
         $amount = $paymentSchedule->calculateInstallments(
             totalAmount: 1000,
-            numberOfInstallments: 4
+            numberOfInstallments: -4
         );
 
         $this->assertEquals(250.0, $amount);
