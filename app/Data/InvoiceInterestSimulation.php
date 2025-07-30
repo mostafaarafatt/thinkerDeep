@@ -1,29 +1,54 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Data;
 
+use App\Models\Invoice;
 use Carbon\CarbonImmutable;
 
 class InvoiceInterestSimulation
 {
-    public function __construct(
-        public CarbonImmutable $dueDate,
-        public CarbonImmutable $referenceDate,
-        public int $elapsedDays,
-        public float $monthlyInterestRate,
-        public float $totalInterest
+    private function __construct(
+        private Invoice $invoice,
+        public CarbonImmutable   $referenceDate,
+        public float             $monthlyInterestRate
     )
     {
+    }
+
+    public static function fromInvoice(Invoice $invoice, CarbonImmutable $referenceDate, float $monthlyInterestRate): self
+    {
+        return new self(
+            invoice: $invoice,
+            referenceDate: $referenceDate,
+            monthlyInterestRate: $monthlyInterestRate
+        );
     }
 
     public function toArray()
     {
         return [
-            'due_date' => $this->dueDate,
+            'due_date' => $this->invoice->due_date,
             'reference_date' => $this->referenceDate,
-            'elapsed_days' => $this->elapsedDays,
+            'elapsed_days' => $this->elapsedDays(),
             'monthly_interest_rate' => $this->monthlyInterestRate,
-            'total_interest' => $this->totalInterest
+            'total_interest' => $this->totalInterest()
         ];
+    }
+
+    public function elapsedDays(): float
+    {
+        return $this->invoice->due_date->diffInDays($this->referenceDate, false);
+    }
+
+    public function totalInterest(): float|int
+    {
+        return max(0, $this->elapsedDays()) * $this->dailyInterestRate() * $this->invoice->total_amount;
+    }
+
+    public function dailyInterestRate(): float
+    {
+        return $this->monthlyInterestRate / 30;
     }
 }
