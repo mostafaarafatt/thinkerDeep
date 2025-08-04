@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App;
 
 
+use http\Exception\InvalidArgumentException;
 use NumberFormatter;
 
 readonly class Money
@@ -18,8 +19,16 @@ readonly class Money
         }
     }
 
+    /**
+     * @param int|float|string $amountInCents
+     * @return self
+     */
     public static function fromMajor(int|float|string $amountInCents): self
     {
+        if (!is_numeric($amountInCents)){
+            throw new InvalidArgumentException('Amount must be numeric');
+        }
+
         return new self(
             amountInCents: (int)($amountInCents * 100)
         );

@@ -39,7 +39,8 @@ class InvoiceInterestSimulation
 
     public function elapsedDays(): float
     {
-        return $this->invoice->due_date->diffInDays($this->referenceDate, false);
+        $due_date = CarbonImmutable::parse($this->invoice->due_date);
+        return $due_date->diffInDays($this->referenceDate, false);
     }
 
     public function totalInterest(): float|int

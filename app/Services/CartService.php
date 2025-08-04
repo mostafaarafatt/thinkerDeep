@@ -15,7 +15,7 @@ class CartService
     {
         $this->session = $session;
 
-        $this->session->block(5);
+        $this->session->block(5); // @phpstan-ignore-line
 
         $this->cart = $this->getCart();
     }
@@ -65,7 +65,7 @@ class CartService
 
     protected function mergeCarts(Cart $sessionCart, Cart $userCart)
     {
-        foreach ($sessionCart->items() as $item){
+        foreach ($sessionCart->items()->get() as $item){
 
             $existingItem = $userCart->items()->where('product_id', $item->product_id)
                 ->where('options', json_encode($item->options))->first();
