@@ -10,7 +10,7 @@ use Carbon\CarbonImmutable;
 class InvoiceInterestSimulation
 {
     private function __construct(
-        private Invoice $invoice,
+        private readonly Invoice $invoice,
         public CarbonImmutable   $referenceDate,
         public float             $monthlyInterestRate
     )

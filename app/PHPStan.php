@@ -71,7 +71,7 @@ class Collection
     /**
      * @param array<T> $items
      */
-    public function __construct(private array $items = [])
+    public function __construct(private readonly array $items = [])
     {
     }
 
